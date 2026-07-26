@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulungi Precious Pabire — Odoo, Django & Flutter Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #10131A;
+    --surface: #191D27;
+    --surface-2: #212635;
+    --line: #2C3140;
+    --gold: #C9974C;
+    --gold-soft: #E4C588;
+    --teal: #5B8C89;
+    --paper: #F3EFE6;
+    --text-hi: #F3EFE6;
+    --text-mid: #AEB4C0;
+    --text-low: #767C8A;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    background: var(--ink);
+    color: var(--text-hi);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style: none; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV: pipeline-stage bar ---------- */
+  .nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(16,19,26,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--text-mid);
+  }
+  .nav-brand strong{ color: var(--gold-soft); font-weight: 500; }
+  .stage-nav{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stage-nav a{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-mid);
+    border-radius: 100px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .stage-nav a .dot{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stage-nav a:hover{ color: var(--text-hi); background: var(--surface); }
+  .stage-nav a.active{ color: var(--gold-soft); }
+  .stage-nav a.active .dot{ background: var(--gold); box-shadow: 0 0 0 3px rgba(201,151,76,0.18); }
+  .stage-nav-connector{
+    width: 20px; height: 1px; background: var(--line);
+  }
+  @media (max-width: 700px){
+    .stage-nav a span.label{ display:none; }
+    .stage-nav-connector{ width: 10px; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .eyebrow::before{
+    content: '';
+    width: 22px; height: 1px;
+    background: var(--teal);
+  }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 15ch;
+  }
+  h1 em{
+    font-style: italic;
+    color: var(--gold-soft);
+    font-weight: 500;
+  }
+  .hero-sub{
+    margin-top: 22px;
+    font-size: 17px;
+    color: var(--text-mid);
+    max-width: 46ch;
+  }
+  .hero-sub strong{ color: var(--text-hi); font-weight: 500; }
+
+  .hero-ctas{
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 22px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--gold);
+    color: #1A1305;
+  }
+  .btn-primary:hover{ background: var(--gold-soft); transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--text-hi);
+  }
+  .btn-ghost:hover{ border-color: var(--teal); transform: translateY(-1px); }
+
+  /* ---------- pipeline tracker graphic ---------- */
+  .pipeline{
+    margin-top: 64px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .pl-stage{
+    flex: 1;
+    position: relative;
+    text-align: left;
+  }
+  .pl-node-row{
+    display: flex;
+    align-items: center;
+  }
+  .pl-node{
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-low);
+    flex-shrink: 0;
+    z-index: 2;
+    transition: border-color 0.5s ease, color 0.5s ease, background 0.5s ease;
+  }
+  .pl-track{
+    flex: 1;
+    height: 1.5px;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .pl-track::after{
+    content:'';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: fillTrack 0.6s ease forwards;
+    animation-delay: var(--d, 0s);
+  }
+  .pl-stage.lit .pl-node{
+    border-color: var(--gold);
+    color: var(--gold-soft);
+    background: rgba(201,151,76,0.1);
+  }
+  @keyframes fillTrack{ to{ transform: scaleX(1); } }
+  .pl-label{
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-low);
+  }
+  .pl-stage.lit .pl-label{ color: var(--text-mid); }
+  @media (max-width: 700px){
+    .pipeline{ overflow-x: auto; padding-bottom: 4px; }
+    .pl-label{ font-size: 9px; white-space: nowrap; }
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .section-head{ margin-bottom: 48px; }
+  .section-num{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+  h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 3.6vw, 36px);
+    margin-top: 8px;
+  }
+
+  /* ---------- ABOUT / STACK ---------- */
+  .about-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+  .about-grid p{ color: var(--text-mid); font-size: 16px; }
+  .about-grid p + p{ margin-top: 16px; }
+  .about-grid p strong{ color: var(--text-hi); font-weight: 500; }
+
+  .stack-group + .stack-group{ margin-top: 24px; }
+  .stack-group-title{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-low);
+    margin-bottom: 10px;
+  }
+  .chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text-mid);
+  }
+  @media (max-width: 800px){
+    .about-grid{ grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ display: flex; flex-direction: column; gap: 16px; }
+  .project-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 30px;
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 24px;
+    align-items: start;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .project-card:hover{ transform: translateY(-2px); border-color: var(--teal); }
+  .project-tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gold-soft);
+    background: rgba(201,151,76,0.08);
+    border: 1px solid rgba(201,151,76,0.25);
+    padding: 5px 8px;
+    border-radius: 6px;
+    text-align: center;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .project-body h3{
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-hi);
+    margin-bottom: 8px;
+  }
+  .project-body p{
+    color: var(--text-mid);
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+  .project-tech{ display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tech span{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-low);
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+  .project-links{
+    display: flex;
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .project-links a{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .project-links a:hover{
+    border-color: var(--teal);
+    color: var(--gold-soft);
+  }
+  .project-badge{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal);
+    text-align: right;
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+  @media (max-width: 700px){
+    .project-card{ grid-template-columns: 1fr; }
+    .project-badge{ text-align: left; }
+  }
+
+  /* ---------- CONTACT (inverted light band) ---------- */
+  .contact{
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom: none;
+  }
+  .contact .section-num{ color: var(--teal); }
+  .contact h2{ color: var(--ink); }
+  .contact-sub{
+    color: #565248;
+    font-size: 16px;
+    max-width: 50ch;
+    margin-top: 12px;
+  }
+  .contact-cards{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .contact-card{
+    background: #fff;
+    border: 1px solid #E2DCCB;
+    border-radius: 12px;
+    padding: 22px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .contact-card:hover{ transform: translateY(-2px); box-shadow: 0 8px 24px rgba(20,17,5,0.08); }
+  .contact-card-label{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8A8371;
+    margin-bottom: 8px;
+  }
+  .contact-card-value{
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    color: #1A1712;
+    word-break: break-word;
+  }
+  @media (max-width: 700px){
+    .contact-cards{ grid-template-columns: 1fr; }
+  }
+
+  footer{
+    background: var(--paper);
+    padding: 28px 0 40px;
+    text-align: center;
+  }
+  footer p{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #8A8371;
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand"><strong>MPP</strong> // portfolio</div>
+      <div class="stage-nav" id="stageNav">
+        <a href="#profile" class="active"><span class="dot"></span><span class="label">Profile</span></a>
+        <div class="stage-nav-connector"></div>
+        <a href="#stack"><span class="dot"></span><span class="label">Stack</span></a>
+        <div class="stage-nav-connector"></div>
+        <a href="#work"><span class="dot"></span><span class="label">Work</span></a>
+        <div class="stage-nav-connector"></div>
+        <a href="#contact"><span class="dot"></span><span class="label">Contact</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="profile">
+    <div class="wrap">
+      <div class="eyebrow">Kampala, Uganda</div>
+      <h1>I build the systems <em>businesses run on.</em></h1>
+      <p class="hero-sub">
+        <strong>Mulungi Precious Pabire</strong> — Odoo, Django &amp; Flutter developer.
+        Second-year Computer Science student at Mbarara University of Science and Technology,
+        currently on industrial placement at Kola Technologies Ltd.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:mulungipabire11@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://wa.me/256779669429" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mulungi-precious-363995307/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <div class="pipeline" id="pipeline">
+        <div class="pl-stage" data-i="0">
+          <div class="pl-node-row">
+            <div class="pl-node">01</div>
+            <div class="pl-track" style="--d:0.1s"></div>
+          </div>
+          <div class="pl-label">Discover</div>
+        </div>
+        <div class="pl-stage" data-i="1">
+          <div class="pl-node-row">
+            <div class="pl-node">02</div>
+            <div class="pl-track" style="--d:0.5s"></div>
+          </div>
+          <div class="pl-label">Build</div>
+        </div>
+        <div class="pl-stage" data-i="2">
+          <div class="pl-node-row">
+            <div class="pl-node">03</div>
+            <div class="pl-track" style="--d:0.9s"></div>
+          </div>
+          <div class="pl-label">Debug</div>
+        </div>
+        <div class="pl-stage" data-i="3">
+          <div class="pl-node-row">
+            <div class="pl-node">04</div>
+            <div class="pl-track" style="--d:1.3s"></div>
+          </div>
+          <div class="pl-label">Deploy</div>
+        </div>
+        <div class="pl-stage" data-i="4">
+          <div class="pl-node-row">
+            <div class="pl-node">05</div>
+            <div class="pl-track" style="--d:1.7s; visibility:hidden;"></div>
+          </div>
+          <div class="pl-label">Support</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">// profile & stack</div>
+        <h2>What I bring to a project</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>I like taking a workflow — an approval chain, a rental booking, a purchase request — and turning it into software that actually works, end to end.</p>
+          <p>At <strong>Kola Technologies Ltd</strong> I work as an Odoo functional consultant and developer — module customization, dashboard work, and functional testing across client projects. Outside of that I build full-stack Django apps and Flutter mobile clients of my own.</p>
+          <p>I'm still a student — and I treat that as an advantage. I'm fast, I'm current on the latest Odoo versions, and I charge like someone building their track record, not their retirement.</p>
+        </div>
+        <div>
+          <div class="stack-group">
+            <div class="stack-group-title">ERP / Backend</div>
+            <div class="chips">
+              <span class="chip">Odoo 17</span><span class="chip">Odoo 18</span><span class="chip">Odoo 19</span>
+              <span class="chip">Python</span><span class="chip">Django</span><span class="chip">DRF</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-group-title">Mobile</div>
+            <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span></div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-group-title">Data</div>
+            <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-group-title">Frontend & Tools</div>
+            <div class="chips">
+              <span class="chip">HTML/CSS</span><span class="chip">QWeb/SCSS</span>
+              <span class="chip">Git</span><span class="chip">Railway</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">// case files</div>
+        <h2>Things I've shipped</h2>
+      </div>
+      <div class="projects">
+
+        <div class="project-card">
+          <div class="project-tag">v19</div>
+          <div class="project-body">
+            <h3>Purchase RFQ Extended</h3>
+            <p>Multi-vendor RFQ and bidding module — vendors submit competing bids, employees raise purchase requests, all inside one Odoo flow.</p>
+            <div class="project-tech"><span>Odoo</span><span>Python</span></div>
+            <div class="project-links">
+              <a href="https://github.com/pabz123/purchase-rfq-extended" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </div>
+          <div class="project-badge">Open source<br>on GitHub</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">v19 · mobile</div>
+          <div class="project-body">
+            <h3>National ID Application</h3>
+            <p>A six-stage approval workflow for national ID applications, built in Odoo, with a Flutter mobile app connecting to it over token-authenticated APIs.</p>
+            <div class="project-tech"><span>Odoo</span><span>Flutter</span><span>Dart</span><span>REST API</span></div>
+            <div class="project-links">
+              <a href="https://github.com/pabz123/national_id_application" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </div>
+          <div class="project-badge">Submit → approve<br>→ issue</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">v19</div>
+          <div class="project-body">
+            <h3>Library Management</h3>
+            <p>An Odoo module for running a library end to end — cataloguing books, tracking members, and handling borrowing and returns with automatic due dates.</p>
+            <div class="project-tech"><span>Odoo</span><span>Python</span><span>XML</span></div>
+            <div class="project-links">
+              <a href="https://github.com/pabz123/library-management-odoo" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </div>
+          <div class="project-badge">Practice<br>build</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Django</div>
+          <div class="project-body">
+            <h3>Personal Dashboard</h3>
+            <p>A full Django REST API with token authentication, class-based views, and a complete test suite — deployed on Railway with PostgreSQL.</p>
+            <div class="project-tech"><span>Django</span><span>DRF</span><span>PostgreSQL</span></div>
+            <div class="project-links">
+              <a href="https://github.com/pabz123/DJango-dashborad" target="_blank" rel="noopener">View code ↗</a>
+              <a href="https://web-production-1b0f6.up.railway.app" target="_blank" rel="noopener">View live ↗</a>
+            </div>
+          </div>
+          <div class="project-badge">Live<br>+ tested</div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Python · UI</div>
+          <div class="project-body">
+            <h3>FilmStack</h3>
+            <p>A media library manager that scans a local disk for movies and series and organizes them into a browsable, Netflix-style interface.</p>
+            <div class="project-tech"><span>Python</span><span>UI/UX</span></div>
+            <div class="project-links">
+              <a href="https://github.com/pabz123/FilmStack" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+          </div>
+          <div class="project-badge">Personal<br>build</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-num">// get in touch</div>
+        <h2>Let's build something.</h2>
+        <p class="contact-sub">Available for freelance Odoo, Django, and Flutter work. Reply time is usually within a day.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="mailto:mulungipabire11@gmail.com">
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-value">mulungipabire11@gmail.com</div>
+        </a>
+        <a class="contact-card" href="https://wa.me/256779669429" target="_blank" rel="noopener">
+          <div class="contact-card-label">WhatsApp</div>
+          <div class="contact-card-value">+256 779 669 429</div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/mulungi-precious-363995307/" target="_blank" rel="noopener">
+          <div class="contact-card-label">LinkedIn</div>
+          <div class="contact-card-value">mulungi-precious</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Mulungi Precious Pabire — Kampala, Uganda</p>
+  </footer>
+
+<script>
+  // Light stage-nav scroll spy
+  const sections = ['profile','stack','work','contact'].map(id => document.getElementById(id));
+  const navLinks = Array.from(document.querySelectorAll('.stage-nav a'));
+  function onScroll(){
+    let current = sections[0].id;
+    for(const s of sections){
+      const rect = s.getBoundingClientRect();
+      if(rect.top <= 120) current = s.id;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Pipeline hero: light up stages sequentially, then keep last node lit as "current"
+  const stages = Array.from(document.querySelectorAll('.pl-stage'));
+  stages.forEach((s, i) => {
+    setTimeout(() => s.classList.add('lit'), 150 + i * 380);
+  });
+</script>
+
+</body>
+</html>
